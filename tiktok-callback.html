@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autorización de TikTok · Terramaxima Monitor</title>
+<style>
+body { margin: 0; background: #f6f5f1; color: #1d252c; font: 16px/1.65 "Segoe UI", Arial, sans-serif; }
+main { max-width: 640px; margin: 0 auto; padding: 32px 20px 64px; }
+h1 { font-size: 24px; } code { display: block; background: #fff; border: 1px solid #dedbd2; padding: 12px; border-radius: 8px; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<main>
+<h1>Autorización de TikTok</h1>
+<p id="msg">Esperando respuesta de TikTok…</p>
+<code id="code" hidden></code>
+<p id="nota" hidden>Copia este código y entrégalo solo al administrador de Terramaxima Monitor. No lo compartas con nadie más: dura pocos minutos.</p>
+<p><a href="privacidad.html">Política de Privacidad</a> · <a href="terminos.html">Términos de Uso</a></p>
+</main>
+<script>
+(function () {
+  var p = new URLSearchParams(location.search), code = p.get('code'), err = p.get('error');
+  var msg = document.getElementById('msg');
+  if (code) { msg.textContent = 'Autorización recibida. Tu código es:'; var c = document.getElementById('code'); c.textContent = code; c.hidden = false; document.getElementById('nota').hidden = false; }
+  else if (err) { msg.textContent = 'TikTok no autorizó la conexión (' + err + ').'; }
+  else { msg.textContent = 'Esta página recibe la respuesta de TikTok después de autorizar la aplicación.'; }
+})();
+</script>
+</body>
+</html>
