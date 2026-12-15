@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel de TikTok · Terramaxima Monitor</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f5f1;color:#1d252c;font:16px/1.55 "Segoe UI",Arial,sans-serif}
+header{background:#1d252c;color:#fff;padding:14px 24px;display:flex;align-items:center;gap:14px;border-bottom:4px solid #f2b705}
+header img{height:44px;background:#fff;border-radius:8px;padding:3px}
+header h1{font-size:19px;margin:0;font-weight:600}
+header nav{margin-left:auto;font-size:14px}
+header nav a{color:#f2b705;margin-left:16px}
+main{max-width:980px;margin:0 auto;padding:24px 20px 56px}
+.aviso{background:#fff3c4;border:1px solid #e6c84f;border-radius:8px;padding:10px 14px;font-size:14px;margin-bottom:20px}
+.cuenta{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.cuenta .ok{background:#dff3e3;color:#1b6b34;border-radius:999px;padding:2px 10px;font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:24px}
+.kpi{background:#fff;border:1px solid #dedbd2;border-radius:10px;padding:14px}
+.kpi b{display:block;font-size:28px}
+.kpi span{font-size:13px;color:#5b656d}
+h2{font-size:18px;margin:8px 0 10px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #dedbd2;border-radius:10px;overflow:hidden}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid #eeebe3;font-size:14px;vertical-align:top}
+th{background:#faf8f2;font-size:13px;color:#5b656d}
+td.n{text-align:right;white-space:nowrap}
+.permisos{margin-top:22px;font-size:14px;color:#3b454c}
+.permisos code{background:#ece9df;padding:1px 6px;border-radius:4px}
+.btn{display:inline-block;background:#f2b705;color:#1d252c;font-weight:600;padding:10px 18px;border-radius:8px;text-decoration:none}
+footer{font-size:13px;color:#5b656d;margin-top:28px}
+</style>
+</head>
+<body>
+<header>
+<img src="logo.png" alt="Terramaxima">
+<h1>Terramaxima Monitor · TikTok</h1>
+<nav><a href="index.html">Inicio</a><a href="terminos.html">Términos</a><a href="privacidad.html">Privacidad</a></nav>
+</header>
+<main>
+<div class="aviso"><strong>Vista de muestra.</strong> Las cifras son de la cuenta oficial @terramaxima.mineria, tomadas de TikTok Studio el 15 de diciembre de 2026. Cuando TikTok apruebe la app, este panel las leerá directo con los permisos <code>user.info.basic</code>, <code>user.info.stats</code> y <code>video.list</code>.</div>
+
+<p><a class="btn" id="conectar" href="#">Conectar con TikTok</a></p>
+
+<div class="cuenta"><strong>TERRAMAXIMA SAC</strong> <span>@terramaxima.mineria</span> <span class="ok">Cuenta conectada</span></div>
+
+<div class="kpis">
+<div class="kpi"><b>4,342</b><span>Seguidores · user.info.stats</span></div>
+<div class="kpi"><b>29</b><span>Videos publicados · user.info.stats</span></div>
+<div class="kpi"><b>17,330</b><span>Vistas de los 5 videos recientes · video.list</span></div>
+<div class="kpi"><b>495</b><span>Me gusta de los 5 videos recientes · video.list</span></div>
+</div>
+
+<h2>Videos recientes</h2>
+<table>
+<thead><tr><th>Video</th><th>Fecha</th><th class="n">Vistas</th><th class="n">Me gusta</th><th class="n">Comentarios</th></tr></thead>
+<tbody>
+<tr><td>Así vivimos el Día del Minero en TerraMáxima: concurso Mister Minero, baile y compartir con el equipo</td><td>10 dic 2026</td><td class="n">2,072</td><td class="n">49</td><td class="n">1</td></tr>
+<tr><td>El verdadero valor de la minería está en su gente. ¡Feliz Día del Minero!</td><td>5 dic 2026</td><td class="n">1,670</td><td class="n">68</td><td class="n">4</td></tr>
+<tr><td>Somos Terramaxima y queremos que seas parte de nuestra familia</td><td>25 nov 2026</td><td class="n">4,461</td><td class="n">150</td><td class="n">3</td></tr>
+<tr><td>Tu próxima oportunidad laboral te espera en Terramaxima</td><td>18 nov 2026</td><td class="n">3,045</td><td class="n">94</td><td class="n">5</td></tr>
+<tr><td>En Terramaxima creemos en tu potencial: aquí formamos talento</td><td>14 nov 2026</td><td class="n">6,082</td><td class="n">134</td><td class="n">13</td></tr>
+</tbody>
+</table>
+
+<p class="permisos">Este panel solo <strong>lee</strong> cifras de la cuenta autorizada. No publica, no borra ni responde nada en TikTok. Más detalle en la <a href="privacidad.html">Política de Privacidad</a>.</p>
+<footer>Terramaxima SAC · uso interno de marketing y reclutamiento</footer>
+</main>
+<script>
+document.getElementById('conectar').href='https://www.tiktok.com/v2/auth/authorize/?client_key=awu5tca6wt6lpvbm&scope=user.info.basic,user.info.stats,video.list&response_type=code&redirect_uri='+encodeURIComponent('https://gym-imperiumtech.github.io/terramaxima-monitor/tiktok-callback.html')+'&state=demo';
+</script>
+</body>
+</html>
